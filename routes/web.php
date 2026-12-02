@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
@@ -27,7 +28,9 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Sementara, diganti CRUD di tahap berikutnya
-    Route::get('/categories', fn () => 'Halaman kategori')->name('categories.index');
+    Route::resource('categories', CategoryController::class)
+    ->except('show')
+    ->parameters(['categories' => 'category']);
     Route::get('/products', fn () => 'Halaman produk')->name('products.index');
     Route::get('/orders', fn () => 'Halaman pesanan')->name('orders.index');
 });
