@@ -1,15 +1,33 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
+// Halaman pelanggan
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/products', [ProductController::class, 'index'])->name('products');
 Route::get('/products/{product}', [ProductController::class, 'show'])->name('products.show');
+Route::view('/about', 'about')->name('about');
+
 Route::get('/order/{product}', [OrderController::class, 'create'])->name('order.create');
 Route::post('/order', [OrderController::class, 'store'])->name('order.store');
 Route::get('/order/success/{order}', [OrderController::class, 'success'])->name('order.success');
-// Sementara, akan diganti di tahap berikutnya
-Route::view('/about', 'about')->name('about');
+
+// Login admin
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.process');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+// Halaman admin (wajib login)
+Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Sementara, diganti CRUD di tahap berikutnya
+    Route::get('/categories', fn () => 'Halaman kategori')->name('categories.index');
+    Route::get('/products', fn () => 'Halaman produk')->name('products.index');
+    Route::get('/orders', fn () => 'Halaman pesanan')->name('orders.index');
+});

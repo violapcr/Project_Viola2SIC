@@ -1,0 +1,340 @@
+:root {
+    --bg: #FFF6F9;
+    --pink: #F9DCE7;
+    --rose: #A8486E;
+    --sage: #6A9A78;
+    --sage-dark: #4F7F62;
+    --text: #4A2B38;
+    --muted: #8F6B7A;
+    --card: #FFFDFE;
+    --line: #F0D3DE;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Kerangka admin */
+.admin {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    min-height: 100vh;
+}
+
+.side {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    background: var(--sage-dark);
+    color: #fff;
+    padding: 32px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.brand {
+    font-family: 'Italiana', serif;
+    font-size: 26px;
+    letter-spacing: .06em;
+    padding: 0 10px;
+}
+
+.brand span {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: 12px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    opacity: .8;
+    margin-top: 4px;
+}
+
+.side nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.side nav a {
+    padding: 12px 14px;
+    font-size: 16px;
+    border-radius: 8px;
+}
+
+.side nav a:hover {
+    background: rgba(255, 255, 255, .12);
+}
+
+.side nav a.on {
+    background: rgba(255, 255, 255, .22);
+}
+
+.side-bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.side-bottom a,
+.side-bottom button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 10px 14px;
+    background: none;
+    border: 0;
+    color: #fff;
+    font: inherit;
+    font-size: 15px;
+    opacity: .85;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.side-bottom a:hover,
+.side-bottom button:hover {
+    background: rgba(255, 255, 255, .12);
+    opacity: 1;
+}
+
+/* Isi halaman */
+.content {
+    padding: 40px 48px;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.flash {
+    background: var(--pink);
+    color: var(--rose);
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+}
+
+.page-title {
+    font-family: 'Italiana', serif;
+    font-weight: 400;
+    font-size: 52px;
+    color: var(--rose);
+    margin: 0 0 24px;
+}
+
+.sub-title {
+    font-family: 'Italiana', serif;
+    font-weight: 400;
+    font-size: 30px;
+    color: var(--text);
+    margin: 36px 0 14px;
+}
+
+/* Kartu statistik */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 8px rgba(168, 72, 110, .08);
+}
+
+.stat b {
+    display: block;
+    font-family: 'Italiana', serif;
+    font-weight: 400;
+    font-size: 42px;
+    color: var(--rose);
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* Tabel */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border: 1px solid var(--line);
+}
+
+.table th {
+    background: var(--pink);
+    color: var(--rose);
+    text-align: left;
+    padding: 12px 16px;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.table td {
+    padding: 13px 16px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 28px;
+}
+
+/* Badge status */
+.badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.badge-menunggu {
+    background: #FCEFD2;
+    color: #8A6A1F;
+}
+
+.badge-diproses {
+    background: #E2ECF8;
+    color: #3C5F8F;
+}
+
+.badge-selesai {
+    background: #DCEEE0;
+    color: #3F7A55;
+}
+
+/* Login */
+.login-page {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+}
+
+.login-wrap {
+    width: min(400px, 92vw);
+    text-align: center;
+}
+
+.login-logo {
+    font-family: 'Italiana', serif;
+    font-weight: 400;
+    font-size: 42px;
+    letter-spacing: .06em;
+    color: var(--rose);
+    margin: 0;
+}
+
+.login-sub {
+    font-size: 13px;
+    letter-spacing: .2em;
+    color: var(--sage-dark);
+    margin: 4px 0 22px;
+}
+
+.login-card {
+    background: var(--pink);
+    padding: 28px 32px 32px;
+    text-align: left;
+}
+
+.login-card h2 {
+    font-family: 'Arapey', serif;
+    font-weight: 400;
+    text-align: center;
+    font-size: 26px;
+    margin: 0 0 18px;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--rose);
+}
+
+.field input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 0;
+    background: #fff;
+    font-family: 'Arapey', serif;
+    font-size: 19px;
+    color: var(--text);
+}
+
+.field input:focus {
+    outline: 2px solid var(--sage);
+}
+
+.field-error {
+    color: #B3261E;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    background: var(--rose);
+    color: #fff;
+    border: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #923c5f;
+}
+
+@media (max-width: 900px) {
+    .admin {
+        grid-template-columns: 1fr;
+    }
+
+    .side {
+        position: static;
+        height: auto;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content {
+        padding: 24px;
+    }
+}
