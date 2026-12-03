@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Product;
@@ -30,8 +31,8 @@ class ProductController extends Controller
             $data['image'] = $request->file('image')->store('products', 'public');
         }
 
-        $data['user_id'] = auth()->id();
-
+        $data['user_id'] = Auth::id();
+        
         Product::create($data);
 
         return redirect()->route('admin.products.index')

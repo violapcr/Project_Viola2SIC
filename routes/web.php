@@ -8,6 +8,7 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 
 // Halaman pelanggan
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -18,8 +19,8 @@ Route::view('/about', 'about')->name('about');
 Route::get('/order/{product}', [OrderController::class, 'create'])->name('order.create');
 Route::post('/order', [OrderController::class, 'store'])->name('order.store');
 Route::get('/order/success/{order}', [OrderController::class, 'success'])
-    ->middleware('signed')
-    ->name('order.success');
+    ->name('order.success')
+    ->middleware('signed');
 // Login admin
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.process');
@@ -34,5 +35,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
         ->except('show')
         ->parameters(['categories' => 'category']);
     Route::resource('products', AdminProductController::class)->except('show');
-    Route::get('/orders', fn() => 'Halaman pesanan')->name('orders.index');
+    Route::resource('orders', AdminOrderController::class)->only(['index', 'show']);
+    Route::patch('orders/{order}/status', [AdminOrderController::class, 'updateStatus'])
+        ->name('orders.status');
 });
