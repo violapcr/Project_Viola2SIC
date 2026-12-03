@@ -7,6 +7,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
 
 // Halaman pelanggan
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -16,8 +17,9 @@ Route::view('/about', 'about')->name('about');
 
 Route::get('/order/{product}', [OrderController::class, 'create'])->name('order.create');
 Route::post('/order', [OrderController::class, 'store'])->name('order.store');
-Route::get('/order/success/{order}', [OrderController::class, 'success'])->name('order.success');
-
+Route::get('/order/success/{order}', [OrderController::class, 'success'])
+    ->middleware('signed')
+    ->name('order.success');
 // Login admin
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.process');
@@ -29,8 +31,8 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 
     // Sementara, diganti CRUD di tahap berikutnya
     Route::resource('categories', CategoryController::class)
-    ->except('show')
-    ->parameters(['categories' => 'category']);
-    Route::get('/products', fn () => 'Halaman produk')->name('products.index');
-    Route::get('/orders', fn () => 'Halaman pesanan')->name('orders.index');
+        ->except('show')
+        ->parameters(['categories' => 'category']);
+    Route::resource('products', AdminProductController::class)->except('show');
+    Route::get('/orders', fn() => 'Halaman pesanan')->name('orders.index');
 });

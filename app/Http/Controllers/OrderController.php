@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Order;
@@ -6,6 +7,7 @@ use App\Models\OrderDetail;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\URL;
 
 class OrderController extends Controller
 {
@@ -62,8 +64,7 @@ class OrderController extends Controller
             return $order;
         });
 
-        return redirect()
-            ->route('order.success', $order)
+        return redirect(URL::signedRoute('order.success', $order))
             ->with('success', 'Pesanan berhasil disimpan.');
     }
 
@@ -77,8 +78,8 @@ class OrderController extends Controller
             ->implode(', ');
 
         $message = "Halo Alzuvi Bakery, saya ingin konfirmasi pesanan {$number} "
-        . "atas nama {$order->customer_name}: {$items}. "
-        . 'Total Rp ' . number_format($order->total_amount, 0, ',', '.') . '.';
+            . "atas nama {$order->customer_name}: {$items}. "
+            . 'Total Rp ' . number_format($order->total_amount, 0, ',', '.') . '.';
 
         $waUrl = 'https://wa.me/' . self::WHATSAPP_NUMBER . '?text=' . rawurlencode($message);
 
