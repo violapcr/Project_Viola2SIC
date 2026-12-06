@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\URL;
 class OrderController extends Controller
 {
     // Ganti dengan nomor WhatsApp Alzuvi Bakery (awali 62, tanpa + dan tanpa 0)
-    private const WHATSAPP_NUMBER = '6281234567890';
+    private const WHATSAPP_NUMBER = '6282299055250';
 
     public function create(Product $product)
     {
