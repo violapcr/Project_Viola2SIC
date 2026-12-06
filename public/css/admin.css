@@ -523,3 +523,101 @@ a {
     gap: 10px;
     margin-top: 8px;
 }
+
+/* Pesanan admin */
+.toolbar-wide {
+    max-width: 720px;
+}
+
+.toolbar select {
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    font-family: 'Arapey', serif;
+    font-size: 18px;
+    color: var(--text);
+}
+
+.sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.status-select {
+    padding: 5px 12px;
+    border: 0;
+    border-radius: 99px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.back {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+.info {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 12px 12px;
+    margin: 0 0 24px;
+}
+
+.info dt {
+    color: var(--muted);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    padding-top: 3px;
+}
+
+.info dd {
+    margin: 0;
+    font-family: 'Arapey', serif;
+    font-size: 19px;
+}
+
+.status-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--rose);
+}
+
+.status-row {
+    display: flex;
+    gap: 10px;
+}
+
+.status-row select {
+    flex: 1;
+    padding: 11px 14px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-family: 'Arapey', serif;
+    font-size: 19px;
+}
+
+.total-row td {
+    font-weight: 700;
+    background: var(--pink);
+}
+
+@media (max-width: 900px) {
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+}

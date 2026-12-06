@@ -1,28 +1,21 @@
 @extends('layouts.admin')
+
 @section('title', 'Pesanan')
 
 @section('content')
-<h1>Pesanan</h1>
+<h1 class="page-title">Pesanan</h1>
 
-@if (session('success')) <div class="flash">{{ session('success') }}</div> @endif
+<form method="GET" action="{{ route('admin.orders.index') }}" class="toolbar toolbar-wide">
+    <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama pelanggan">
 
-<form method="GET" action="{{ route('admin.orders.index') }}" class="filter-bar">
-    <input type="text" name="search" placeholder="Cari nama pelanggan"
-        value="{{ request('search') }}">
-
-    <select name="status">
-        <option value="">Semua Status</option>
+    <select name="status" aria-label="Filter status">
+        <option value="">Semua status</option>
         @foreach ($statuses as $status)
-        <option value="{{ $status }}" @selected(request('status')===$status)>
-            {{ $status }}
-        </option>
+        <option value="{{ $status }}" {{ request('status') === $status ? 'selected' : '' }}>{{ $status }}</option>
         @endforeach
     </select>
 
-    <button type="submit" class="btn">Cari</button>
-    @if (request('search') || request('status'))
-    <a href="{{ route('admin.orders.index') }}">Reset</a>
-    @endif
+    <button type="submit" class="abtn abtn-ghost">Cari</button>
 </form>
 
 <table class="table">
@@ -40,19 +33,32 @@
         @forelse ($orders as $order)
         <tr>
             <td>{{ $order->order_id }}</td>
-            <td>{{ $order->customer_name }}</td>
+            <td>
+                {{ $order->customer_name }}
+                <div class="sub">{{ $order->phone }}</div>
+            </td>
             <td>{{ $order->order_date->format('Y-m-d') }}</td>
             <td>Rp {{ number_format($order->total_amount, 0, ',', '.') }}</td>
-            <td><span class="badge">{{ $order->status }}</span></td>
-            <td><a href="{{ route('admin.orders.show', $order) }}">Detail</a></td>
+            <td>
+                <form method="POST" action="{{ route('admin.orders.status', $order) }}">
+                    @csrf
+                    @method('PATCH')
+                    <select name="status" class="status-select badge-{{ strtolower($order->status) }}" onchange="this.form.submit()" aria-label="Ubah status pesanan {{ $order->order_id }}">
+                        @foreach ($statuses as $status)
+                        <option value="{{ $status }}" {{ $order->status === $status ? 'selected' : '' }}>{{ $status }}</option>
+                        @endforeach
+                    </select>
+                </form>
+            </td>
+            <td><a href="{{ route('admin.orders.show', $order) }}" class="abtn abtn-ghost abtn-sm">Detail</a></td>
         </tr>
         @empty
         <tr>
-            <td colspan="6">Tidak ada pesanan.</td>
+            <td colspan="6" class="empty">Pesanan tidak ditemukan.</td>
         </tr>
         @endforelse
     </tbody>
 </table>
 
-{{ $orders->links() }}
+<div class="pager">{{ $orders->links() }}</div>
 @endsection
