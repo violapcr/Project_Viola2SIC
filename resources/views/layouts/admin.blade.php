@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Arapey:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 </head>
+
 <body>
     <div class="admin">
         <aside class="side">
@@ -31,11 +33,16 @@
 
         <main class="content">
             @if (session('success'))
-                <div class="flash">{{ session('success') }}</div>
+            <div class="flash">{{ session('success') }}</div>
+            @endif
+
+            @if (session('error'))
+            <div class="flash flash-error">{{ session('error') }}</div>
             @endif
 
             @yield('content')
         </main>
     </div>
 </body>
+
 </html>
