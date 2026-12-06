@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CategoryPageController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\AuthController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/products', [ProductController::class, 'index'])->name('products');
 Route::get('/products/{product}', [ProductController::class, 'show'])->name('products.show');
+Route::get('/categories', [CategoryPageController::class, 'index'])->name('categories');
 Route::view('/about', 'about')->name('about');
 
 Route::get('/order/{product}', [OrderController::class, 'create'])->name('order.create');

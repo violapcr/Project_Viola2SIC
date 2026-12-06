@@ -697,3 +697,55 @@ h3 {
         padding: 28px 24px 40px;
     }
 }
+
+/* Halaman kategori */
+.cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px 48px;
+    margin-top: 30px;
+}
+
+.cat-img {
+    height: 260px;
+    margin-bottom: 20px;
+    background: var(--photo);
+    display: grid;
+    place-items: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: var(--muted);
+    overflow: hidden;
+}
+
+.cat-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cat-name {
+    font-size: 40px;
+    margin-bottom: 6px;
+}
+
+.cat-desc {
+    margin: 0 0 10px;
+    color: var(--text);
+}
+
+.cat-count {
+    margin: 0 0 18px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: 14px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--olive);
+}
+
+@media (max-width: 900px) {
+    .cat-grid {
+        grid-template-columns: 1fr;
+    }
+}
