@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\URL;
 
+
 class OrderController extends Controller
 {
     // Ganti dengan nomor WhatsApp Alzuvi Bakery (awali 62, tanpa + dan tanpa 0)
@@ -65,7 +66,7 @@ class OrderController extends Controller
         });
 
         return redirect(URL::signedRoute('order.success', $order))
-            ->with('success', 'Pesanan berhasil disimpan.');
+    ->with('success', 'Pesanan berhasil disimpan.');
     }
 
     public function success(Order $order)
