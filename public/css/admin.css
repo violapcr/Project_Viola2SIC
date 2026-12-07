@@ -621,3 +621,31 @@ a {
         grid-template-columns: 1fr;
     }
 }
+
+/* Sidebar warna #880E4F */
+.side {
+    background: #880E4F;
+    box-shadow: 6px 0 24px rgba(136, 14, 79, .3);
+}
+
+.brand {
+    color: #fff;
+}
+
+.brand span {
+    color: #F8BBD9;
+    opacity: 1;
+}
+
+.side nav a {
+    color: #fff;
+}
+
+.side nav a:hover {
+    background: rgba(255, 255, 255, .14);
+}
+
+.side nav a.on {
+    background: #fff;
+    color: #880E4F;
+}

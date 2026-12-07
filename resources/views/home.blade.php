@@ -49,4 +49,12 @@
             <p>Isi formulir, lalu konfirmasi lewat WhatsApp.</p>
         </div>
     </section>
+
+    <div class="chips">
+        @foreach ($categories as $category)
+            <a href="{{ route('products', ['category' => $category->category_id]) }}" class="chip">
+                {{ $category->category_name }} <b>{{ $category->products_count }}</b>
+            </a>
+        @endforeach
+    </div>
 @endsection

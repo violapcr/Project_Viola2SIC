@@ -1116,3 +1116,256 @@ body {
         scroll-behavior: auto !important;
     }
 }
+
+/* ===== Tema pink cerah ===== */
+:root {
+    --bg: #FFF1F7;
+    --pink: #FFC8DE;
+    --maroon: #D81B72;
+    --olive: #1F8A5B;
+    --text: #3A1226;
+    --muted: #8A4A6B;
+    --photo: #CFEFDF;
+    --card: #FFFFFF;
+    --line: #FFD0E3;
+    --line-strong: #FFB3D1;
+    --sage-deep: #1F7A55;
+    --shadow: 0 12px 32px rgba(216, 27, 114, .18);
+    --shadow-soft: 0 6px 18px rgba(216, 27, 114, .12);
+}
+
+body {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(255, 143, 194, .35), transparent 38%),
+        radial-gradient(circle at 0% 100%, rgba(120, 214, 170, .28), transparent 40%),
+        #FFF1F7;
+    background-attachment: fixed;
+}
+
+/* Sidebar */
+.sidebar {
+    background: linear-gradient(170deg, #F0488F 0%, #D81B72 45%, #A8105A 100%);
+    box-shadow: 6px 0 28px rgba(216, 27, 114, .25);
+}
+
+.sidebar .logo {
+    color: #fff;
+}
+
+.sidebar .logo::after {
+    background: #FFD9EA;
+}
+
+.sidebar nav a {
+    color: #fff;
+    font-weight: 400;
+}
+
+.sidebar nav a:hover {
+    background: rgba(255, 255, 255, .18);
+}
+
+.sidebar nav a.active {
+    background: #fff;
+    color: var(--maroon);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .15);
+}
+
+.sidebar-note {
+    color: rgba(255, 255, 255, .85);
+}
+
+/* Tombol */
+.btn {
+    background: linear-gradient(135deg, #F0488F, #D81B72);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(216, 27, 114, .35);
+}
+
+.btn:hover {
+    box-shadow: 0 12px 26px rgba(216, 27, 114, .45);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--maroon);
+    border: 2px solid var(--maroon);
+    box-shadow: none;
+}
+
+.btn-outline:hover {
+    background: var(--maroon);
+    color: #fff;
+    box-shadow: none;
+}
+
+.btn-wa {
+    background: linear-gradient(135deg, #28A56E, #1F8A5B);
+    box-shadow: 0 8px 20px rgba(31, 138, 91, .35);
+}
+
+/* Hero */
+.hero {
+    background: linear-gradient(135deg, #F0488F 0%, #D81B72 50%, #A8105A 100%);
+}
+
+.hero::before {
+    background: rgba(255, 255, 255, .14);
+}
+
+.hero::after {
+    background: rgba(120, 214, 170, .35);
+}
+
+.hero h1,
+.hero p {
+    color: #fff;
+}
+
+.eyebrow {
+    background: #fff;
+    color: var(--maroon);
+}
+
+.hero .btn {
+    background: #fff;
+    color: var(--maroon);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
+}
+
+.hero .btn-outline {
+    background: transparent;
+    color: #fff;
+    border-color: #fff;
+    box-shadow: none;
+}
+
+.hero .btn-outline:hover {
+    background: #fff;
+    color: var(--maroon);
+}
+
+/* Judul, kartu, dan harga */
+.section-title::after {
+    background: var(--maroon);
+}
+
+.card {
+    border: 1px solid var(--line);
+}
+
+.card-cat {
+    color: var(--olive);
+    font-weight: 500;
+}
+
+.card-price {
+    background: var(--maroon);
+    color: #fff;
+}
+
+.success-card {
+    border: 2px solid var(--line-strong);
+}
+
+/* Chip kategori di Beranda */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 34px 0 6px;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px 9px 20px;
+    border-radius: 999px;
+    background: #fff;
+    border: 2px solid var(--line-strong);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: var(--maroon);
+    transition: background .2s, color .2s, transform .2s;
+}
+
+.chip b {
+    display: grid;
+    place-items: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--maroon);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.chip:hover {
+    background: var(--maroon);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.chip:hover b {
+    background: #fff;
+    color: var(--maroon);
+}
+
+/* Kotak keunggulan */
+.perk {
+    border-top: 5px solid var(--maroon);
+}
+
+.perk:nth-child(2) {
+    border-top-color: var(--olive);
+}
+
+.perk-no {
+    color: var(--maroon);
+}
+
+.perk:nth-child(2) .perk-no {
+    color: var(--olive);
+}
+
+/* Footer */
+.footer {
+    background: linear-gradient(90deg, #D81B72, #A8105A);
+    color: #fff;
+}
+
+/* Sidebar warna #880E4F */
+.sidebar {
+    background: #880E4F;
+    box-shadow: 6px 0 24px rgba(136, 14, 79, .3);
+}
+
+.sidebar .logo {
+    color: #fff;
+}
+
+.sidebar .logo::after {
+    background: #F8BBD9;
+}
+
+.sidebar nav a {
+    color: #fff;
+    border-left-color: transparent;
+}
+
+.sidebar nav a:hover {
+    background: rgba(255, 255, 255, .14);
+}
+
+.sidebar nav a.active {
+    background: #fff;
+    color: #880E4F;
+    border-left-color: transparent;
+}
+
+.sidebar-note {
+    color: rgba(255, 255, 255, .8);
+}
