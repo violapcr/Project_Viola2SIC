@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Order;
@@ -76,9 +77,8 @@ class OrderController extends Controller
             ->map(fn($d) => $d->quantity . ' x ' . $d->product->product_name)
             ->implode(', ');
 
-        $message = "Halo Alzuvi Bakery, saya ingin konfirmasi pesanan {$number} "
-        . "atas nama {$order->customer_name}: {$items}. "
-        . 'Total Rp ' . number_format($order->total_amount, 0, ',', '.') . '.';
+        $message = "Halo Maison Jemta, saya ingin konfirmasi pesanan {$number} "        . "atas nama {$order->customer_name}: {$items}. "
+            . 'Total Rp ' . number_format($order->total_amount, 0, ',', '.') . '.';
 
         $waUrl = 'https://wa.me/' . self::WHATSAPP_NUMBER . '?text=' . rawurlencode($message);
 

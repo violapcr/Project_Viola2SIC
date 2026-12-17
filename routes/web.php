@@ -19,27 +19,30 @@ Route::get('/categories', [CategoryPageController::class, 'index'])->name('categ
 Route::view('/about', 'about')->name('about');
 
 Route::get('/order/{product}', [OrderController::class, 'create'])->name('order.create');
-Route::post('/order', [OrderController::class, 'store'])->name('order.store');
+Route::post('/order', [OrderController::class, 'store'])
+    ->middleware('throttle:10,1')
+    ->name('order.store');
 Route::get('/order/success/{order}', [OrderController::class, 'success'])
-    ->name('order.success')
-    ->middleware('signed');
+    ->middleware('signed')
+    ->name('order.success');
+
 // Login admin
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.process');
+Route::post('/login', [AuthController::class, 'login'])
+    ->middleware('throttle:5,1')
+    ->name('login.process');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Halaman admin (wajib login)
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Sementara, diganti CRUD di tahap berikutnya
     Route::resource('categories', CategoryController::class)
         ->except('show')
         ->parameters(['categories' => 'category']);
     Route::resource('products', AdminProductController::class)->except('show');
+
     Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
     Route::get('/orders/{order}', [AdminOrderController::class, 'show'])->name('orders.show');
-    Route::get('/order/success/{order}', [OrderController::class, 'success'])
-        ->middleware('signed')
-        ->name('order.success');
+    Route::patch('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.status');
 });
